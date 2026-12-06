@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    io.kompose.service: poker-table
+  name: poker-table
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: poker-table
+  template:
+    metadata:
+      labels:
+        io.kompose.service: poker-table
+    spec:
+      containers:
+        - env:
+            - name: HOST
+              value: 0.0.0.0
+            - name: PORT
+              value: "5000"
+            - name: REDIS_URL
+              value: redis://redis:6379/0
+          image: poker-table:latest
+          name: poker-table
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always
